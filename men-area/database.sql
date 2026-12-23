@@ -1,12 +1,15 @@
 -- ============================================================
 -- Database untuk aplikasi Men Area (toko pakaian pria)
--- Import melalui phpMyAdmin, atau:  mysql -u root < database.sql
+--
+-- File ini TIDAK membuat database. Buat dulu database kosong
+-- (misalnya bernama `men_area`), lalu import file ini ke database
+-- tersebut:
+--   phpMyAdmin : pilih database tujuan -> tab Import -> pilih file ini
+--   Terminal   : mysql -u root men_area < database.sql
+--
 -- PERHATIAN: file ini menghapus lalu membuat ulang tabel-tabel
--- aplikasi di database `men_area` (data lama akan hilang).
+-- aplikasi (data lama di tabel tersebut akan hilang).
 -- ============================================================
-
-CREATE DATABASE IF NOT EXISTS men_area CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE men_area;
 
 SET NAMES utf8mb4;
 

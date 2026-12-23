@@ -35,7 +35,6 @@ if ($db->query("SHOW TABLES LIKE 'users'")->num_rows > 0) {
 }
 
 $sql = file_get_contents('/var/www/html/database.sql');
-$sql = preg_replace('/^\s*(CREATE DATABASE|USE)\b[^;]*;/mi', '', $sql);
 
 if (!$db->multi_query($sql)) {
     fwrite(STDERR, "Import database gagal: " . $db->error . "\n");

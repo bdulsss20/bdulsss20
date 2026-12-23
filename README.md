@@ -48,9 +48,11 @@ Tugas kuliah: website toko online sederhana untuk distro **Men Area** (Pangkalan
 
 1. Salin folder `men-area` ke `C:\laragon\www\men-area` (atau `C:\xampp\htdocs\men-area`).
 2. Jalankan Apache dan MySQL.
-3. Import database: buka phpMyAdmin → Import → pilih `men-area/database.sql`
-   (atau lewat terminal: `mysql -u root < men-area/database.sql`).
-   File ini membuat database `men_area`, 7 tabel, kategori, 9 produk contoh, dan akun demo.
+3. Buat database kosong bernama `men_area`, lalu import `men-area/database.sql` ke database itu:
+   - **phpMyAdmin**: buat database `men_area` (tab Database → nama `men_area` → Create), pilih database tersebut, lalu tab **Import** → pilih `men-area/database.sql` → Go.
+   - **Terminal**: `mysql -u root -e "CREATE DATABASE IF NOT EXISTS men_area"` lalu `mysql -u root men_area < men-area/database.sql`.
+
+   File SQL membuat 7 tabel, 7 kategori, 9 produk contoh (foto sudah ada di `uploads/`), dan akun demo.
 4. Buka `http://localhost/men-area`.
 
 ### Akun demo
@@ -82,21 +84,12 @@ Di file yang sama bisa diubah: nomor WhatsApp, Instagram, Facebook, alamat, jam 
 
 Aplikasi ini butuh **PHP + MySQL**, jadi **tidak bisa dijalankan di Vercel** (Vercel hanya untuk situs statis/Node, bukan PHP). Domain `bdulsss20.vercel.app` akan selalu 404 selama project-nya PHP.
 
-Pilihan hosting yang cocok:
+Panduan lengkap langkah demi langkah untuk yang menghosting ada di **[PANDUAN-DEPLOY.md](PANDUAN-DEPLOY.md)** (pilih salah satu: shared hosting PHP gratis seperti InfinityFree, cPanel kampus/teman, atau Railway).
 
-### 1. Railway / hosting container (paling mudah, pakai Dockerfile di repo ini)
+Ringkasnya:
 
-- Buat project di Railway dari repo GitHub ini, tambahkan service **MySQL**.
-- Di service web, set environment variable: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME` mengarah ke service MySQL (atau gunakan variabel `MYSQL*` yang disediakan Railway).
-- Container otomatis meng-import `database.sql` saat pertama kali jalan, jadi tidak perlu import manual.
-- Folder `uploads` harus writable (sudah diatur di Dockerfile).
-
-### 2. Shared hosting PHP (InfinityFree, 000webhost, cPanel kampus, dll.)
-
-- Upload isi folder `men-area/` ke `public_html` / `htdocs`.
-- Buat database MySQL di panel hosting, import `database.sql` lewat phpMyAdmin.
-- Isi kredensial database lewat environment variable, atau langsung ubah nilai bawaan di `config.php`.
-- Pastikan folder `uploads/` bisa ditulis (permission 755/775).
+- **Shared hosting PHP / cPanel**: upload isi folder `men-area/` ke `public_html`/`htdocs`, buat database MySQL, import `database.sql`, isi kredensial database di `config.php` (atau lewat environment variable), pastikan `uploads/` bisa ditulis.
+- **Railway / hosting container**: repo ini sudah punya `Dockerfile`. Tambahkan service MySQL, set environment variable `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME` mengarah ke MySQL, lalu generate domain. Database otomatis di-import saat pertama kali jalan.
 
 ## Catatan
 
