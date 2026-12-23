@@ -8,6 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $h = password_hash($_POST['password'], PASSWORD_DEFAULT);
     $st = $db->prepare("INSERT INTO users(nama,email,telepon,alamat,password,role) VALUES(?,?,?,?,?,'pelanggan')");
     $st->bind_param('sssss', $_POST['nama'], $_POST['email'], $_POST['telepon'], $_POST['alamat'], $h); $st->execute();
+    session_regenerate_id(true);
     $_SESSION['user'] = ['id' => $db->insert_id, 'nama' => $_POST['nama'], 'role' => 'pelanggan'];
     header('Location: index.php'); exit; } } ?>
 <div class="row justify-content-center"><div class="col-md-6"><div class="card shadow-sm"><div class="card-body p-4">

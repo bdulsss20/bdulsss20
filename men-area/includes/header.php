@@ -2,8 +2,7 @@
 require_once __DIR__ . '/../koneksi.php';
 $u = user(); $judul = $judul ?? NAMA_TOKO;
 $jml = array_sum(array_column($_SESSION['cart'] ?? [], 'qty'));
-$kats = $db->query('SELECT * FROM kategori ORDER BY id'); $laman = basename($_SERVER['PHP_SELF']);
-$aktif = fn($f) => $laman == $f ? ' active' : ''; ?>
+$laman = basename($_SERVER['PHP_SELF']); ?>
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= e($judul) ?> | <?= NAMA_TOKO ?></title>
 <link rel="stylesheet" href="assets/css/bootstrap.min.css">

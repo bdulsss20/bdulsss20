@@ -4,6 +4,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   $st = $db->prepare('SELECT * FROM users WHERE email=?'); $st->bind_param('s', $_POST['email']); $st->execute();
   $a = $st->get_result()->fetch_assoc();
   if ($a && password_verify($_POST['password'], $a['password'])) {
+    session_regenerate_id(true);
     $_SESSION['user'] = ['id' => $a['id'], 'nama' => $a['nama'], 'role' => $a['role']];
     header('Location: ' . ($a['role'] == 'admin' ? 'admin/index.php' : $next)); exit; }
   $err = 'Email atau password salah.'; } ?>

@@ -1,8 +1,22 @@
 <?php
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'men_area');
+
+date_default_timezone_set('Asia/Jakarta');
+
+// Membaca environment variable; kalau kosong pakai nilai bawaan (untuk lokal).
+function env_cfg(string $nama, string $bawaan = ''): string
+{
+    $nilai = getenv($nama);
+    return $nilai === false || $nilai === '' ? $bawaan : $nilai;
+}
+
+// Di hosting, isi lewat environment variable DB_HOST / DB_PORT / DB_USER / DB_PASS / DB_NAME
+// (atau MYSQLHOST / MYSQLPORT / MYSQLUSER / MYSQLPASSWORD / MYSQLDATABASE).
+// Tanpa environment variable, dipakai nilai bawaan untuk lokal (Laragon/XAMPP).
+define('DB_HOST', env_cfg('DB_HOST', env_cfg('MYSQLHOST', 'localhost')));
+define('DB_PORT', (int)env_cfg('DB_PORT', env_cfg('MYSQLPORT', '3306')));
+define('DB_USER', env_cfg('DB_USER', env_cfg('MYSQLUSER', 'root')));
+define('DB_PASS', env_cfg('DB_PASS', env_cfg('MYSQLPASSWORD', '')));
+define('DB_NAME', env_cfg('DB_NAME', env_cfg('MYSQLDATABASE', 'men_area')));
 
 define('NAMA_TOKO', 'MEN AREA');
 define('ALAMAT', 'Jl. Pemda, Pangkalan Kerinci Kota, Kec. Pangkalan Kerinci, Kabupaten Pelalawan, Riau 28300');

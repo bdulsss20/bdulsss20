@@ -3,9 +3,13 @@ session_start();
 ob_start();
 require_once __DIR__ . '/config.php';
 
-$db = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
-if ($db->connect_error) die('Koneksi database gagal: ' . $db->connect_error);
+$db = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME, DB_PORT);
+if ($db->connect_error) {
+  http_response_code(500);
+  die('Koneksi database gagal: ' . htmlspecialchars($db->connect_error) . '. Pastikan database "' . DB_NAME . '" sudah dibuat dan di-import dari database.sql.');
+}
 $db->set_charset('utf8mb4');
+$db->query("SET time_zone = '+07:00'");
 
 
 function rp($n){ return 'Rp ' . number_format($n, 0, ',', '.'); }
@@ -25,6 +29,11 @@ function simpan_foto($tmp, $nama){
   if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp']) || !$tmp || !@getimagesize($tmp)) return '';
   $f = uniqid() . '.' . $ext;
   return move_uploaded_file($tmp, __DIR__ . '/uploads/' . $f) ? $f : ''; }
+
+function hapus_foto($f){
+  if (!$f) return;
+  $path = __DIR__ . '/uploads/' . basename($f);
+  if (is_file($path)) @unlink($path); }
 
 
 function stok_ukuran($db, $pid, $uk){

@@ -4,17 +4,16 @@ $p = $db->query('SELECT * FROM produk WHERE id=' . (int)($_GET['id'] ?? 0))->fet
 if (!$p) { header('Location: produk.php'); exit; }
 $ukr = $db->query("SELECT * FROM produk_ukuran WHERE produk_id={$p['id']} ORDER BY id")->fetch_all(MYSQLI_ASSOC); $err = '';
 
-
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   $uk = $_POST['ukuran'] ?? ''; $ada = null; foreach ($ukr as $x) if ($x['ukuran'] === $uk) $ada = $x;
   if (!$ada || $ada['stok'] < 1) $err = 'Ukuran yang dipilih tidak tersedia.';
   else { $key = $p['id'] . '-' . $uk;
-    $_SESSION['cart'][$key] = ['id' => $p['id'], 'ukuran' => $uk, 'qty' => min($ada['stok'], ($_SESSION['cart'][$key]['qty'] ?? 0) + max(1, (int)$_POST['qty']))];
-    header('Location: ' . ($_POST['aksi'] == 'beli' ? 'checkout.php' : 'keranjang.php')); exit; } }
-
+    $_SESSION['cart'][$key] = ['id' => $p['id'], 'ukuran' => $uk, 'qty' => min($ada['stok'], ($_SESSION['cart'][$key]['qty'] ?? 0) + max(1, (int)($_POST['qty'] ?? 1)))];
+    header('Location: ' . (($_POST['aksi'] ?? '') == 'beli' ? 'checkout.php' : 'keranjang.php')); exit; } }
 
 $judul = $p['nama']; $diskon = persen_diskon($p);
-$kat = $db->query("SELECT nama FROM kategori WHERE id={$p['kategori_id']}")->fetch_row()[0] ?? '';
+$kategori = $db->query("SELECT nama FROM kategori WHERE id={$p['kategori_id']}")->fetch_row();
+$kat = $kategori[0] ?? '';
 $slides = []; if ($p['gambar']) $slides[] = [$p['gambar'], ''];
 foreach ($db->query("SELECT * FROM produk_gambar WHERE produk_id={$p['id']} ORDER BY (keterangan='Ukuran'), id") as $g) $slides[] = [$g['file'], $g['keterangan'] == 'Ukuran' ? 'Panduan ukuran' : ''];
 $serupa = $db->query("SELECT * FROM produk WHERE kategori_id={$p['kategori_id']} AND id<>{$p['id']} ORDER BY id DESC LIMIT 4");

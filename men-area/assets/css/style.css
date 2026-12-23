@@ -5,3 +5,4 @@ section { scroll-margin-top: 70px; }
 .hero { min-height: 540px; background: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.15)), url('../img/hero.jpg') center/cover; }
 .galeri-utama img { aspect-ratio: 3/4; object-fit: contain; width: 100%; }
 .thumb { width: 64px; height: 64px; object-fit: cover; cursor: pointer; }
+.badge-diskon { display: inline-block; background: #dc3545; color: #fff; font-size: .75rem; font-weight: 600; padding: .2rem .5rem; border-radius: .25rem; vertical-align: middle; }

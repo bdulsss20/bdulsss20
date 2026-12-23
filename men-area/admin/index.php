@@ -6,7 +6,13 @@ $q = $db->real_escape_string(trim($_GET['q'] ?? ''));
 $semua_status = ['Menunggu', 'Dibayar', 'Dikirim', 'Selesai', 'Batal'];
 
 if (isset($_GET['hapus'])) {
-    $db->query('DELETE FROM produk WHERE id=' . (int)$_GET['hapus']);
+    $pid = (int)$_GET['hapus'];
+    $g = $db->query("SELECT gambar FROM produk WHERE id=$pid")->fetch_row();
+    if ($g && $g[0]) hapus_foto($g[0]);
+    foreach ($db->query("SELECT file FROM produk_gambar WHERE produk_id=$pid") as $foto) hapus_foto($foto['file']);
+    $db->query("DELETE FROM produk_ukuran WHERE produk_id=$pid");
+    $db->query("DELETE FROM produk_gambar WHERE produk_id=$pid");
+    $db->query("DELETE FROM produk WHERE id=$pid");
     header('Location: index.php?p=produk');
     exit;
 }

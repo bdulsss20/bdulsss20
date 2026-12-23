@@ -2,7 +2,7 @@
 include '_top.php';
 $id = (int)($_GET['id'] ?? 0);
 $p = $id ? $db->query("SELECT * FROM produk WHERE id=$id")->fetch_assoc() : ['kategori_id' => 1, 'nama' => '', 'deskripsi' => '', 'harga' => '', 'harga_coret' => 0, 'stok' => '', 'gambar' => ''];
-$hapusFile = fn($f) => $f && is_file(__DIR__ . '/../uploads/' . basename($f)) && unlink(__DIR__ . '/../uploads/' . basename($f));
+$hapusFile = 'hapus_foto';
 $galat = '';
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && !$_POST) $galat = 'Ukuran total foto melebihi batas server (post_max_size = ' . ini_get('post_max_size') . '). Kecilkan foto atau pilih lebih sedikit.';
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST) {
